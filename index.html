@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>ROKENG GAMING</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101010;color:white;
+ font-family:Arial,sans-serif
+}
+header{
+ background:#1a1a1a;padding:22px 18px;
+ border-bottom:3px solid #e32636
+}
+.logo{font-size:25px;font-weight:900}
+.logo span{color:#ed2638}
+header p{color:#aaa;font-size:12px;letter-spacing:2px}
+.hero{padding:24px 18px}
+.hero h1{font-size:28px}
+.hero span{color:#ed2638}
+.hero p{color:#aaa}
+input{
+ width:100%;padding:14px;border-radius:9px;
+ border:1px solid #444;background:#222;color:white;
+ font-size:15px;margin-top:12px
+}
+nav{display:flex;gap:8px;overflow:auto;padding:12px 18px}
+nav button{
+ background:#292929;color:white;border:1px solid #444;
+ padding:11px 15px;border-radius:8px;white-space:nowrap
+}
+nav button.active{background:#e32636;border-color:#e32636}
+main{padding:10px 18px}
+.card{
+ background:#202020;border:1px solid #383838;
+ border-radius:12px;margin-bottom:15px;overflow:hidden
+}
+.cover{
+ height:125px;background:linear-gradient(130deg,#3a1015,#151515);
+ display:flex;align-items:center;justify-content:center;
+ font-size:25px;font-weight:900;color:#ed2638
+}
+.info{padding:15px}
+.info h3{margin:0 0 9px}
+.info p{color:#aaa;font-size:13px;line-height:1.5}
+.tag{color:#ff5968;font-size:11px;font-weight:bold}
+.actions{display:flex;gap:9px;margin-top:14px}
+.actions button{
+ flex:1;padding:12px 5px;border:0;border-radius:7px;
+ background:#e32636;color:white;font-weight:bold
+}
+.actions button.share{background:#383838}
+.ad{
+ margin:18px 0;background:#202020;border:1px dashed #666;
+ border-radius:10px;text-align:center;padding:22px;color:#aaa;
+ font-size:12px
+}
+footer{text-align:center;padding:25px;color:#888;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">ROKENG <span>GAMING</span></div>
+ <p>EMULATOR • PORT • MOD</p>
+</header>
+
+<section class="hero">
+ <h1>WELCOME TO <span>ROKENG GAMING</span></h1>
+ <p>Temukan game, emulator, port dan mod favoritmu.</p>
+ <input id="search" placeholder="Cari game favorit..." oninput="render()">
+</section>
+
+<nav>
+ <button class="active" onclick="filter('Semua',this)">Semua</button>
+ <button onclick="filter('Game',this)">Game</button>
+ <button onclick="filter('Emulator',this)">Emulator</button>
+ <button onclick="filter('Port',this)">Android Port</button>
+ <button onclick="filter('Mod',this)">Mod</button>
+</nav>
+
+<main>
+ <div id="catalog"></div>
+ <div class="ad">
+  <b>ADVERTISEMENT</b>
+  <p>AREA IKLAN ROKENG GAMING</p>
+ </div>
+</main>
+
+<footer>
+ <b>ROKENG GAMING</b>
+ <p>Gaming • Technology • Android Port</p>
+ © 2026 ROKENG GAMING
+</footer>
+
+<script>
+const games=[
+ {name:"GTA V",category:"Game",desc:"Grand Theft Auto V untuk PC dan Android Port.",status:"GAME"},
+ {name:"GTA VI",category:"Game",desc:"Informasi dan berita Grand Theft Auto VI.",status:"INFO"},
+ {name:"GAMEHUB",category:"Emulator",desc:"Emulator untuk menjalankan game PC.",status:"EMULATOR"},
+ {name:"WINLATOR",category:"Emulator",desc:"Aplikasi emulator Windows Android.",status:"EMULATOR"},
+ {name:"GTA V ANDROID PORT",category:"Port",desc:"Informasi GTA V Android Port.",status:"ANDROID PORT"},
+ {name:"GRAPHIC MOD",category:"Mod",desc:"Informasi modifikasi grafis game.",status:"MOD"}
+];
+
+let current="Semua";
+
+function filter(category,button){
+ current=category;
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ button.classList.add("active");
+ render();
+}
+
+function render(){
+ let search=document.getElementById("search").value.toLowerCase();
+ let list=games.filter(g=>
+ (current==="Semua"||g.category===current)&&
+ g.name.toLowerCase().includes(search)
+ );
+ document.getElementById("catalog").innerHTML=list.map(g=>`
+ <div class="card">
+  <div class="cover">ROKENG GAMING</div>
+  <div class="info">
+   <div class="tag">${g.status}</div>
+   <h3>${g.name}</h3>
+   <p>${g.desc}</p>
+   <div class="actions">
+    <button onclick="alert('Link belum ditambahkan. Tambahkan link resmi terlebih dahulu.')">BUKA LINK</button>
+    <button class="share" onclick="share('${g.name}')">BAGIKAN</button>
+   </div>
+  </div>
+ </div>
+ `).join("")||"<p>Game tidak ditemukan.</p>";
+}
+
+function share(name){
+ if(navigator.share){
+  navigator.share({title:name,text:"Lihat di ROKENG GAMING"});
+ }else{
+  alert("Fitur berbagi tidak tersedia di browser ini.");
+ }
+}
+
+render();
+</script>
+</body>
+</html>
